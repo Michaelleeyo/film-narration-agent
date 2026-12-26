@@ -1,0 +1,21 @@
+# 统一行尾，避免跨工具/跨会话编辑产生整文件 CRLF/LF 假 diff
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制资产不做行尾转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
+*.pdf binary
+*.zip binary
+*.mp4 binary
+*.mkv binary
+*.wav binary
+*.mp3 binary

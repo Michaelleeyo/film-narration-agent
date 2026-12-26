@@ -1,0 +1,9 @@
+# Film 主工程系统 Python 依赖（Python 3.11+；当前验证于 Python 3.14.7）
+# 注意：配音推理依赖（torch/torchaudio/transformers/soundfile/openai-whisper/indextts）
+# 安装在独立虚拟环境 work/IndexTTS/.venv（Python 3.11），见 work/IndexTTS/pyproject.toml。
+# 另需系统 PATH 中具备 ffmpeg / ffprobe。
+numpy>=2.0
+pillow>=10.0
+psutil>=6.0
+PyYAML>=6.0
+yt-dlp>=2025.0

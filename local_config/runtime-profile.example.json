@@ -1,0 +1,7 @@
+{
+  "work_dir": "work",
+  "python_executable": "python",
+  "ffmpeg_executable": "ffmpeg",
+  "ffprobe_executable": "ffprobe",
+  "source_root": "/path/to/your/media/sources"
+}

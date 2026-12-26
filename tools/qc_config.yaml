@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "draft": {"voice_max_units": 3, "voice_max_chars": 200, "can_publish": false},
+    "preview": {"short_edge": 540, "can_publish": false},
+    "formal": {"can_publish": true}
+  },
+  "cache_rules": {
+    "wav": ["VOICE.ASR", "VOICE.WAV", "AUDIO.SILENCE"],
+    "original-budget": ["ORIGINAL.BUDGET"],
+    "sync-final": ["AV.DURATION"],
+    "editorial-script": ["TXT.LENGTH", "TXT.FORBIDDEN"],
+    "sound": ["AUDIO.MUSIC"],
+    "music-mix": ["AUDIO.MUSIC"],
+    "music-export": ["AUDIO.MUSIC"]
+  },
+  "rules": {
+    "TXT.LENGTH": {"version": 1, "min_chars": null, "max_chars": null},
+    "SCRIPT.MIDDLE_HOOK": {"version": 1, "start_percent": 30, "split_percent": 50, "end_percent": 70},
+    "TXT.FORBIDDEN": {"version": 1, "terms": []},
+    "VOICE.RATE": {"version": 1, "warn_min": 1, "warn_max": 10},
+    "ORIGINAL.BUDGET": {
+      "version": 1,
+      "famous_fraction": 0.15,
+      "max_famous_seconds": 180,
+      "all_fraction": 0.25,
+      "normal_seconds": 30,
+      "extended_seconds": 60,
+      "extended_count": 2,
+      "intro_seconds": 15,
+      "gap_seconds": 30
+    },
+    "SCRIPT.LOCK": {"version": 1},
+    "VOICE.OPENER": {"version": 1},
+    "VOICE.CRITICAL_TOKEN": {"version": 2, "last_segment_padding_seconds": 0.2, "negations": [], "units": []},
+    "VOICE.WAV": {"version": 1, "min_amplitude": 0.001, "max_amplitude": 0.99, "duration_tolerance": 0.1, "min_peak_dbfs": -90, "max_peak_dbfs": -0.1},
+    "VOICE.ASR": {"version": 2, "min_similarity": 0.75, "max_length_gap": 5},
+    "MIX.PLAN": {"version": 1},
+    "MIX.MASTER": {"version": 1},
+    "EDL.CHECK": {"version": 1},
+    "VIDEO.RENDER": {"version": 1},
+    "VIDEO.FRAME_COVERAGE": {"version": 1, "compare_size": [320, 180], "tile": 16, "max_tile_error": 15, "seam_frames": 3, "waivable": false},
+    "VIDEO.BLACK": {"version": 1, "detect_seconds": 1.0, "block_above_seconds": 2.0, "pixel_threshold": 0.1, "waivable": true},
+    "VIDEO.FREEZE": {"version": 1, "detect_seconds": 1.0, "block_above_seconds": 2.0, "noise_db": -50, "waivable": true},
+    "AUDIO.SILENCE": {"version": 1, "db": -50, "detect_seconds": 2.0, "block_above_seconds": 3.0, "waivable": true},
+    "AUDIO.LOUDNESS": {"version": 1, "target_lufs": -16, "tolerance_lu": 3, "peak_dbfs": -1.0},
+    "AUDIO.MUSIC": {"version": 1},
+    "AV.DURATION": {"version": 1, "seconds": 0.2},
+    "EDL.REPLAY": {"version": 1, "waivable": true, "overlap_seconds": 0.1},
+    "SUB.BURN_LAYOUT": {
+      "version": 1,
+      "font_file": "path/to/your/font.ttc",
+      "size_fraction": 0.04,
+      "side_fraction": 0.05,
+      "bottom_fraction": 0.05,
+      "outline_pixels": 2,
+      "max_lines": 2,
+      "min_seconds": 0.2,
+      "warn_chars_per_second": 15
+    },
+    "VIDEO.FINAL": {"version": 1},
+    "SUB.TIMELINE": {"version": 1, "duration_tolerance_seconds": 0.1, "overlap_tolerance_seconds": 0.01},
+    "PACKAGE.BIND": {"version": 1},
+    "PUBLISH.READY": {"version": 1}
+  }
+}
