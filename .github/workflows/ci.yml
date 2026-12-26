@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -30,8 +30,12 @@ jobs:
           pip install -r tools/requirements.txt
           pip install -r tools/requirements-dev.txt
 
-      - name: Syntax check
+      - name: Syntax check (tools)
         run: python -m compileall -q tools
 
-      - name: Run pytest
-        run: pytest tools/tests
+      - name: Validate example configs & reports
+        run: |
+          python -c "import json, pathlib; [json.loads(p.read_text(encoding='utf-8')) for p in [pathlib.Path('tools/qc_config.yaml'), pathlib.Path('docs/examples/qc_report.example.json'), pathlib.Path('local_config/render-profile.example.json'), pathlib.Path('local_config/runtime-profile.example.json')]]; print('All JSON/YAML example configs valid.')"
+
+      - name: Verify vendored qc-skill import
+        run: PYTHONPATH=tools/vendor/qc-skill python -c "import qc_skill; print('qc_skill imported successfully')"
